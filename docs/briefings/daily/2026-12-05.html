@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>俄乌战争每日快讯 · 2026-12-05 ｜ 简报</title>
+<style>/* ==========================================================================
+   俄乌战争每日情报 · 视觉升级（明暗双主题）
+   设计要点：保留全部原有类名；颜色全部变量化；浅色默认，深色覆盖；
+   渐变顶栏 + 更精致卡片（柔和阴影/圆角/微抬升） + 顺滑过渡 + 主题切换。
+   ========================================================================== */
+:root {
+  /* 浅色主题 */
+  --bg:#f4f6fa; --fg:#1b2330; --fg-soft:#475467; --mut:#667085;
+  --bd:#e6eaf1; --bd-soft:#eef1f6; --hover:#f6f8fc;
+  --card:#ffffff; --card-2:#f8fafc;
+  --acc:#2563eb; --acc-strong:#1d4ed8; --acc-soft:#e8f0fe;
+  --red:#dc2626; --red-soft:#fdeceb; --red-bd:#f3c4c0;
+  --amber:#b45309; --amber-soft:#fdf2e3;
+  --green:#15803d; --green-soft:#e7f6ec;
+  --purple:#7c3aed; --purple-soft:#f1ebfe;
+  --gray:#6b7488;
+  --shadow-sm:0 1px 2px rgba(16,24,40,.04);
+  --shadow:0 1px 3px rgba(16,24,40,.05), 0 8px 24px rgba(16,24,40,.06);
+  --topbar:linear-gradient(180deg,#ffffff 0%,#fbfcfe 100%);
+  --topbar-bd:#e6eaf1;
+  --sec-h-bg:transparent;
+  --map-bg:#eef1f5;
+  --tr-hover:#f7f9fd;
+  --th-bg:#fafbfc;
+  --code-bg:#f1f3f7;
+  --sel:rgba(37,99,235,.18);
+}
+html[data-theme="dark"] {
+  /* 深色主题 · 情报作战室观感 */
+  --bg:#0e131b; --fg:#e7ecf4; --fg-soft:#8a97ab; --mut:#8a97ab;
+  --bd:#222c3a; --bd-soft:#1b2433; --hover:#1c2533;
+  --card:#151c27; --card-2:#1a2333;
+  --acc:#5b9bff; --acc-strong:#3b82f6; --acc-soft:#15243f;
+  --red:#f25b6e; --red-soft:#3a1d21; --red-bd:#5a2b30;
+  --amber:#f0b24b; --amber-soft:#34280f;
+  --green:#46c47c; --green-soft:#142a1d;
+  --purple:#b18cff; --purple-soft:#241a3a;
+  --gray:#7e8aa0;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35);
+  --shadow:0 2px 10px rgba(0,0,0,.40), 0 12px 34px rgba(0,0,0,.32);
+  --topbar:linear-gradient(180deg,#19222f 0%,#141b26 100%);
+  --topbar-bd:#2a3545;
+  --sec-h-bg:rgba(255,255,255,.02);
+  --map-bg:#0c1118;
+  --tr-hover:#1a2333;
+  --th-bg:#161d29;
+  --code-bg:#1c2533;
+  --sel:rgba(91,155,255,.30);
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  margin:0; color:var(--fg); background:var(--bg);
+  transition:background .25s ease, color .25s ease;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+::selection { background:var(--sel); }
+a { color:var(--acc); text-decoration:none; }
+a:hover { text-decoration:underline; }
+/* ---------- 滚动条 ---------- */
+* { scrollbar-width:thin; scrollbar-color:var(--bd) transparent; }
+*::-webkit-scrollbar { width:10px; height:10px; }
+*::-webkit-scrollbar-thumb { background:var(--bd); border-radius:8px; border:2px solid var(--bg); }
+*::-webkit-scrollbar-thumb:hover { background:var(--mut); }
+/* ---------- 顶栏 ---------- */
+.topbar { background:var(--topbar); border-bottom:1px solid var(--topbar-bd);
+  box-shadow:0 1px 0 rgba(0,0,0,.02); position:sticky; top:0; z-index:50; backdrop-filter:saturate(1.2); }
+.topbar-in { max-width:1200px; margin:0 auto; padding:16px 22px 12px;
+  display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
+.topbar h1 { margin:0; font-size:22px; letter-spacing:.2px;
+  background:linear-gradient(92deg,var(--fg),var(--acc)); -webkit-background-clip:text;
+  background-clip:text; -webkit-text-fill-color:transparent; }
+.topbar h1 .dot { color:var(--red); -webkit-text-fill-color:var(--red); }
+.sub { color:var(--mut); font-size:12.5px; }
+nav { margin:10px 0 0; display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+nav a { font-size:12.5px; padding:4px 12px; border-radius:999px; border:1px solid var(--bd);
+  color:var(--fg); background:var(--card-2); transition:background .15s, border-color .15s, transform .12s; }
+nav a:hover { background:var(--acc-soft); border-color:var(--acc); text-decoration:none; transform:translateY(-1px); }
+.theme-btn { width:30px; padding:4px 0 !important; text-align:center; font-size:14px;
+  border-color:var(--bd) !important; }
+.theme-btn:hover { background:var(--acc-soft) !important; border-color:var(--acc) !important; }
+.wrap { max-width:1200px; margin:0 auto; padding:22px 22px 70px; }
+/* ---------- 统计卡 ---------- */
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:0 0 18px; }
+.card { position:relative; overflow:hidden; background:var(--card); border:1px solid var(--bd);
+  border-radius:16px; padding:15px 16px 14px; box-shadow:var(--shadow);
+  transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease; }
+.card::before { content:""; position:absolute; left:0; top:0; bottom:0; width:4px;
+  background:linear-gradient(var(--acc),var(--acc-strong)); opacity:.0; transition:opacity .2s; }
+.card:hover { transform:translateY(-2px); box-shadow:0 4px 14px rgba(16,24,40,.08), 0 10px 26px rgba(16,24,40,.06);
+  border-color:var(--bd); }
+.card.acc::before, .card.red::before, .card.green::before, .card.amber::before { opacity:.9; }
+
+.card .num { font-size:24px; font-weight:760; color:var(--fg); line-height:1.1;
+  letter-spacing:-.5px; font-variant-numeric:tabular-nums; }
+.card .num small { font-size:13px; color:var(--mut); font-weight:500; }
+.card .lbl { font-size:12px; color:var(--mut); margin-top:5px; display:flex; align-items:center; gap:6px; }
+.card .num { color:var(--fg); }
+/* ---------- 通用区块卡 ---------- */
+.sec { background:var(--card); border:1px solid var(--bd); border-radius:16px;
+  box-shadow:var(--shadow); margin:0 0 18px; overflow:hidden;
+  transition:border-color .16s ease, box-shadow .16s ease; }
+.sec:hover { border-color:var(--bd); }
+.sec-h { display:flex; align-items:center; gap:10px; padding:14px 18px;
+  border-bottom:1px solid var(--bd); flex-wrap:wrap; background:var(--sec-h-bg); }
+.sec-h h2 { margin:0; font-size:16.5px; font-weight:700; display:flex; align-items:center; gap:8px; letter-spacing:.2px; }
+  .sec-h h2::before { content:""; width:4px; height:15px; border-radius:2px; background:linear-gradient(var(--acc),var(--acc-strong)); flex:none; }
+.sec-h .muted { color:var(--mut); font-size:12.5px; }
+.sec-h .sp { flex:1; }
+.btn { font-size:12px; border:1px solid var(--bd); border-radius:9px; padding:5px 12px;
+  color:var(--acc); background:var(--card-2); text-decoration:none;
+  transition:background .15s, border-color .15s; }
+.btn:hover { background:var(--acc-soft); text-decoration:none; border-color:var(--acc); }
+.btn.red { color:var(--red); border-color:var(--red-bd); } .btn.red:hover { background:var(--red-soft); }
+.sec-b { padding:14px 18px; }
+/* ---------- 态势地图 ---------- */
+.map-frame { display:block; width:100%; height:520px; border:0; background:var(--map-bg);
+  border-radius:12px; }
+@media (max-width:720px){ .map-frame { height:60vh; min-height:340px; } }
+/* ---------- 今日要点 ---------- */
+.pts { display:flex; flex-direction:column; }
+.grp-t { font-size:12px; color:var(--acc); font-weight:700; margin:14px 0 7px;
+  display:flex; align-items:center; gap:8px; letter-spacing:.2px; }
+.grp-t:first-child { margin-top:0; }
+.grp-t::after { content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--bd),transparent); }
+.pt { border:1px solid var(--bd); border-left:3px solid var(--acc); border-radius:11px;
+  padding:9px 13px; margin:0 0 8px; cursor:pointer;
+  transition:background .14s, transform .12s, box-shadow .14s, border-color .14s; }
+.pt:hover { background:var(--hover); box-shadow:var(--shadow-sm); border-color:var(--bd); }
+.pt .row1 { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.pt .zh { font-weight:650; font-size:14px; }
+.pt .en { color:var(--mut); font-size:12px; margin-top:2px; }
+.pt .sum { color:var(--fg-soft); font-size:12.5px; margin-top:6px; padding-top:7px;
+  border-top:1px dashed var(--bd-soft); line-height:1.65; }
+.rel { display:inline-block; min-width:20px; text-align:center; font-size:10.5px; font-weight:800;
+  border-radius:6px; padding:1px 6px; color:#fff; letter-spacing:.3px; }
+.rel-A { background:var(--green); } .rel-B { background:var(--acc); } .rel-C { background:#e0932e; }
+.rel-D { background:var(--red); } .rel-E { background:#c0433a; } .rel-F { background:var(--gray); }
+.rel-x { background:var(--gray); }
+.conf { font-size:11px; color:var(--mut); border:1px solid var(--bd); border-radius:6px; padding:1px 6px; }
+.flag { font-size:11px; color:var(--red); background:var(--red-soft); border-radius:6px; padding:1px 6px; font-weight:700; }
+.src { font-size:11px; color:var(--mut); }
+/* ---------- 信源对照 ---------- */
+details.cross { border:1px solid var(--bd); border-radius:12px; margin:10px 0; overflow:hidden; background:var(--card-2); }
+details.cross summary { cursor:pointer; padding:11px 14px; font-size:13px; font-weight:600;
+  color:var(--fg); list-style:none; display:flex; align-items:center; gap:8px; }
+details.cross summary::before { content:"▸"; color:var(--acc); transition:transform .15s; font-weight:700; }
+details.cross[open] summary::before { transform:rotate(90deg); }
+details.cross .box { padding:0 14px 12px; }
+details.cross table { width:100%; border-collapse:collapse; font-size:12px; margin:4px 0; }
+details.cross th, details.cross td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--bd); vertical-align:top; }
+details.cross th { background:var(--th-bg); color:var(--mut); font-weight:600; }
+/* ---------- 事件检索 ---------- */
+.filters { display:flex; gap:10px; flex-wrap:wrap; }
+input,select { padding:8px 11px; border:1px solid var(--bd); border-radius:10px; font-size:13px;
+  background:var(--card); color:var(--fg); transition:border-color .15s, box-shadow .15s; }
+input:focus,select:focus { outline:none; border-color:var(--acc); box-shadow:0 0 0 3px var(--acc-soft); }
+input { flex:1 1 260px; }
+table.ev { width:100%; border-collapse:collapse; font-size:12.5px; }
+table.ev th, table.ev td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--bd); vertical-align:top; }
+table.ev th { background:var(--th-bg); position:sticky; top:0; font-weight:600; color:var(--mut);
+  font-size:11.5px; white-space:nowrap; z-index:1; }
+table.ev tbody tr { transition:background .12s; }
+table.ev tbody tr:hover { background:var(--tr-hover); }
+table.ev tbody tr.ev-row { cursor:pointer; }
+table.ev tbody tr.ev-row.open td { background:var(--hover); }
+table.ev tbody tr.ev-row.open td:first-child { box-shadow:inset 3px 0 0 var(--acc); }
+table.ev td.sm { white-space:nowrap; font-size:11.5px; color:var(--mut); }
+table.ev td.et b { display:block; font-size:12.5px; }
+table.ev td.et .en { display:block; color:var(--mut); font-size:11.5px; margin-top:1px; }
+table.ev td.et .sum { display:block; color:var(--fg-soft); font-size:11.5px; margin-top:6px; padding-top:6px; border-top:1px dashed var(--bd-soft); }
+table.ev .sum-zh { display:block; margin-top:2px; }
+.tag { display:inline-block; background:var(--acc-soft); color:var(--acc); border-radius:6px;
+  padding:1px 7px; font-size:10.5px; margin:2px 4px 0 0; font-weight:500; }
+.disc { color:var(--red); font-weight:700; font-size:11.5px; }
+.empty { color:var(--mut); text-align:center; padding:26px 0 !important; }
+.morebar { text-align:center; padding:12px 0 4px; }
+.morebar button { border:1px solid var(--bd); background:var(--card); border-radius:10px;
+  padding:8px 22px; font-size:13px; color:var(--acc); cursor:pointer; transition:background .15s,border-color .15s; }
+.morebar button:hover { background:var(--acc-soft); border-color:var(--acc); }
+.cnt { font-size:12px; color:var(--mut); }
+/* ---------- 简报页正文 ---------- */
+.lb { font-size:14px; line-height:1.8; }
+.lb h1 { font-size:21px; margin:6px 0 14px; letter-spacing:-.3px; }
+.lb h2 { font-size:16.5px; margin:26px 0 10px; padding:2px 0 8px 10px; border-left:3px solid var(--acc); border-bottom:1px solid var(--bd); }
+.lb h3 { font-size:14.5px; margin:16px 0 6px; }
+.lb blockquote { margin:10px 0; padding:10px 15px; background:var(--card-2);
+  border-left:3px solid var(--acc); color:var(--mut); font-size:13px; border-radius:0 9px 9px 0; }
+.lb ul { margin:8px 0; padding-left:24px; }
+.lb li { margin:4px 0; }
+.lb table { font-size:12.5px; margin:10px 0; }
+.lb hr { border:none; border-top:1px dashed var(--bd); margin:18px 0; }
+.lb code { background:var(--code-bg); border-radius:5px; padding:1px 5px; font-size:12.5px; }
+.lb a { word-break:break-all; }
+.lb p { margin:12px 0; line-height:1.9; }
+.lb th, .lb td { border-bottom:1px solid var(--bd); padding:6px 9px; text-align:left; }
+  .lb tbody tr:nth-child(even) { background:var(--bd-soft); }
+.lb th { background:var(--th-bg); }
+/* ---------- 归档页 ---------- */
+.archive { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px; }
+.archive .ag { background:var(--card); border:1px solid var(--bd); border-radius:16px;
+  box-shadow:var(--shadow); overflow:hidden; transition:transform .16s, box-shadow .16s; }
+.archive .ag:hover { transform:translateY(-3px); box-shadow:0 8px 26px rgba(16,24,40,.10); }
+.archive .ag-h { padding:13px 16px; font-size:14.5px; font-weight:700;
+  border-bottom:1px solid var(--bd); background:linear-gradient(180deg,var(--card-2),var(--card)); }
+.archive ul { list-style:none; padding:0; margin:0; }
+.archive li { padding:9px 16px; border-bottom:1px dashed var(--bd-soft); font-size:13px;
+  display:flex; align-items:center; gap:10px; transition:background .12s; }
+.archive li:hover { background:var(--hover); }
+.archive li:last-child { border-bottom:none; }
+.archive li a { text-decoration:none; font-weight:500; }
+.archive .d { color:var(--mut); font-size:11.5px; margin-left:auto; white-space:nowrap; }
+footer { color:var(--mut); font-size:12px; border-top:1px solid var(--bd); margin-top:26px;
+  padding-top:16px; line-height:1.85; display:flex; flex-direction:column; gap:3px; }
+.f-meta { }
+.f-links { display:flex; flex-wrap:wrap; gap:9px; align-items:center; }
+.f-links a { color:var(--mut); }
+.f-links a:hover { color:var(--acc); text-decoration:none; }
+.f-dot { opacity:.45; }
+@media (prefers-reduced-motion:reduce){ * { transition:none !important; scroll-behavior:auto !important; } }
+  /* ---------- 数据分析图表 ---------- */
+  .charts-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; }
+  .chart-card { border:1px solid var(--bd); border-radius:12px; padding:12px 14px 14px; background:var(--card-2); }
+  .chart-card h3 { margin:0 0 6px; font-size:12.5px; color:var(--mut); font-weight:500; }
+  .chart-box { position:relative; height:210px; }
+  @media (max-width:720px){ .chart-box { height:180px; } }
+  /* ---------- 深度分析卡片 ---------- */
+  .deep-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px; }
+  .deep-card { display:block; background:var(--card-2); border:1px solid var(--bd); border-radius:12px; padding:12px 14px; text-decoration:none; color:var(--fg); transition:border-color .15s, transform .12s, box-shadow .15s; }
+  .deep-card:hover { border-color:var(--acc); transform:translateY(-2px); box-shadow:0 4px 14px rgba(16,24,40,.08); }
+  .deep-card .deep-top { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--mut); margin-bottom:6px; }
+  .deep-card .deep-id { font-size:11px; opacity:.85; }
+  .deep-card .deep-title { font-size:13.5px; font-weight:650; line-height:1.45; }
+  .deep-ok { margin-left:auto; color:var(--green); font-weight:650; font-size:11.5px; }
+  .deep-todo { margin-left:auto; color:var(--amber); font-weight:650; font-size:11.5px; }
+  .deep-card.todo { opacity:.7; }
+  /* ---------- 地图折叠 ---------- */
+  details.map-fold summary { cursor:pointer; padding:12px 18px; font-size:13px; color:var(--mut); list-style:none; display:flex; align-items:center; gap:8px; }
+  details.map-fold summary::-webkit-details-marker { display:none; }
+  details.map-fold summary::before { content:"▸"; color:var(--acc); transition:transform .15s; font-weight:700; }
+  details.map-fold[open] summary::before { transform:rotate(90deg); }
+  details.map-fold .map-frame { border-radius:0 0 16px 16px; }
+</style>
+<script>try{var _t=localStorage.getItem("rui-theme");if(!_t){_t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-in">
+    <h1>俄乌战争每日快讯 · 2026-12-05</h1>
+    <div class="sub"><a href="../../../index.html">← 返回首页</a> ｜ <a href="../../../briefings.html">全部简报</a> ｜ <a href="../../../map.html">🗺 态势地图</a></div>
+  </div>
+</div>
+<div class="wrap"><div class="sec"><div class="sec-b lb"><h1>俄乌战争每日快讯 · 2026-12-05</h1>
+<blockquote><b>编号</b> D-20261205 ｜ <b>编辑</b> system ｜ <b>数据基线</b> <code>data/master/events.csv</code><br><b>免责声明</b>：非官方、开源、中立汇编；数据可能滞后或有误，仅供参考。</blockquote>
+<h2>战线状况 / Frontline</h2>
+<ul>
+<li><b>DeepState 战线控制快照（2026-12-04）</b> / DeepState front-line control snapshot (2026-12-04)  ｜ 可靠B 置信3 来源方:third</li>
+<li style="margin-left:1em">中/EN：DeepState 控制区/前线快照（2026-12-04）：1 个要素，几何类型 MultiPolygon。</li>
+<li><b>Troieshchyna: frontline event</b> / Troieshchyna: frontline event  ｜ 可靠B 置信3 来源方:third</li>
+<li style="margin-left:1em">中/EN：VIINA 事件（2026-12-04）：地点 Troieshchyna，主类型 frontline，信源 interfaxua</li>
+<li><b>Kyiv: frontline event</b> / Kyiv: frontline event  ｜ 可靠B 置信3 来源方:third</li>
+<li style="margin-left:1em">中/EN：VIINA 事件（2026-12-04）：地点 Kyiv，主类型 frontline，信源 interfaxua</li>
+<li><b>Sloviansk: frontline event</b> / Sloviansk: frontline event  ｜ 可靠B 置信3 来源方:third</li>
+<li style="margin-left:1em">中/EN：VIINA 事件（2026-12-04）：地点 Sloviansk，主类型 frontline，信源 ntv</li>
+<li><b>Slobozhans'ke: frontline event</b> / Slobozhans'ke: frontline event  ｜ 可靠B 置信3 来源方:third</li>
+<li style="margin-left:1em">中/EN：VIINA 事件（2026-12-04）：地点 Slobozhans'ke，主类型 frontline，信源 nv</li>
+</ul>
+<h2>装备状况 / Equipment</h2>
+<ul>
+<li><b>俄方装备损失更新（2026-12-04）</b> / Russian equipment losses update (2026-12-04)  ｜ 可靠B 置信3 来源方:third</li>
+<li style="margin-left:1em">中：俄方装备累计损失（截至2026-12-04）：aircraft=457; helicopter=356; tank=12534; APC=26084; field artillery=53255; MRL=2328; anti-aircraft warfare=1796; ground robotic systems=3303; drone=633005; cruise missiles=5301</li>
+<li style="margin-left:1em">EN：Cumulative Russian equipment losses (as of 2026-12-04): aircraft=457; helicopter=356; tank=12534; APC=26084; field artillery=53255; MRL=2328; anti-aircraft warfare=1796; ground robotic systems=3303; drone=633005; cruise missiles=5301</li>
+</ul>
+<h2>平民状况 / Civilian</h2>
+<ul>
+<li><b>Kyiv: civilian event</b> / Kyiv: civilian event  ｜ 可靠B 置信3 来源方:third</li>
+<li style="margin-left:1em">中/EN：VIINA 事件（2026-12-04）：地点 Kyiv，主类型 civilian，信源 espreso</li>
+<li><b>Dnipro: civilian event</b> / Dnipro: civilian event  ｜ 可靠B 置信3 来源方:third</li>
+<li style="margin-left:1em">中/EN：VIINA 事件（2026-12-04）：地点 Dnipro，主类型 civilian，信源 espreso</li>
+<li><b>Kharkiv: civilian event</b> / Kharkiv: civilian event  ｜ 可靠B 置信3 来源方:third</li>
+<li style="margin-left:1em">中/EN：VIINA 事件（2026-12-04）：地点 Kharkiv，主类型 civilian，信源 espreso</li>
+<li><b>Kropyvnytskyy: civilian event</b> / Kropyvnytskyy: civilian event  ｜ 可靠B 置信3 来源方:third</li>
+<li style="margin-left:1em">中/EN：VIINA 事件（2026-12-04）：地点 Kropyvnytskyy，主类型 civilian，信源 interfaxua</li>
+<li><b>Bilka: civilian event</b> / Bilka: civilian event  ｜ 可靠B 置信3 来源方:third</li>
+<li style="margin-left:1em">中/EN：VIINA 事件（2026-12-04）：地点 Bilka，主类型 civilian，信源 interfaxua, nv, unian</li>
+<li><b>Simferopol: civilian event</b> / Simferopol: civilian event  ｜ 可靠B 置信3 来源方:third</li>
+<li style="margin-left:1em">中/EN：VIINA 事件（2026-12-04）：地点 Simferopol，主类型 civilian，信源 militarnyy</li>
+<li><b>Chorna Dolyna: civilian event</b> / Chorna Dolyna: civilian event  ｜ 可靠B 置信3 来源方:third</li>
+<li style="margin-left:1em">中/EN：VIINA 事件（2026-12-04）：地点 Chorna Dolyna，主类型 civilian，信源 ntv</li>
+<li><b>Port: civilian event</b> / Port: civilian event  ｜ 可靠B 置信3 来源方:third</li>
+<li style="margin-left:1em">中/EN：VIINA 事件（2026-12-04）：地点 Port，主类型 civilian，信源 nv</li>
+</ul>
+<h2>外部势力言行 / External Actors</h2>
+<ul>
+<li><b>Rubio tells NATO allies Putin is not serious about peace talks – WSJ</b> / Rubio tells NATO allies Putin is not serious about peace talks – WSJ  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：Rubio tells NATO allies Putin is not serious about peace talks – WSJ</li>
+<li style="margin-left:1em">EN：Ukrinform headline: Rubio tells NATO allies Putin is not serious about peace talks – WSJ</li>
+<li><b>UN mission describes latest Russian attacks on Kyiv as among most intense since 2022</b> / UN mission describes latest Russian attacks on Kyiv as among most intense since 2022  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：UN mission describes latest Russian attacks on Kyiv as among most intense since 2022</li>
+<li style="margin-left:1em">EN：Ukrinform headline: UN mission describes latest Russian attacks on Kyiv as among most intense since 2022</li>
+<li><b>Russia launches over 40 strikes on Ukraine's energy infrastructure in first three days of winter – Shmyhal</b> / Russia launches over 40 strikes on Ukraine's energy infrastructure in first three days of winter – Shmyhal  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：Russia launches over 40 strikes on Ukraine's energy infrastructure in first three days of winter – Shmyhal</li>
+<li style="margin-left:1em">EN：Ukrinform headline: Russia launches over 40 strikes on Ukraine's energy infrastructure in first three days of winter – Shmyhal</li>
+<li><b>National security advisors from three European countries arrive in US for Ukraine talks – Axios</b> / National security advisors from three European countries arrive in US for Ukraine talks – Axios  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：National security advisors from three European countries arrive in US for Ukraine talks – Axios</li>
+<li style="margin-left:1em">EN：Ukrinform headline: National security advisors from three European countries arrive in US for Ukraine talks – Axios</li>
+<li><b>Zelensky: Ukraine needs more F-16s to shoot down jet-powered Shahed drones</b> / Zelensky: Ukraine needs more F-16s to shoot down jet-powered Shahed drones  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：Zelensky: Ukraine needs more F-16s to shoot down jet-powered Shahed drones</li>
+<li style="margin-left:1em">EN：Ukrinform headline: Zelensky: Ukraine needs more F-16s to shoot down jet-powered Shahed drones</li>
+<li><b>Ukraine still awaiting Pentagon sign-off on interceptors to counter ballistic missiles – Zelensky</b> / Ukraine still awaiting Pentagon sign-off on interceptors to counter ballistic missiles – Zelensky  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：Ukraine still awaiting Pentagon sign-off on interceptors to counter ballistic missiles – Zelensky</li>
+<li style="margin-left:1em">EN：Ukrinform headline: Ukraine still awaiting Pentagon sign-off on interceptors to counter ballistic missiles – Zelensky</li>
+<li><b>Russian attacks on Kyiv kill 19, injure about 160 over past three days</b> / Russian attacks on Kyiv kill 19, injure about 160 over past three days  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：Russian attacks on Kyiv kill 19, injure about 160 over past three days</li>
+<li style="margin-left:1em">EN：Ukrinform headline: Russian attacks on Kyiv kill 19, injure about 160 over past three days</li>
+<li><b>Gripen fighters armed with long-range missiles could shift balance of power in the air – aviation expert</b> / Gripen fighters armed with long-range missiles could shift balance of power in the air – aviation expert  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：Gripen fighters armed with long-range missiles could shift balance of power in the air – aviation expert</li>
+<li style="margin-left:1em">EN：Ukrinform headline: Gripen fighters armed with long-range missiles could shift balance of power in the air – aviation expert</li>
+<li><b>Russia accuses France, UK of preparing ‘blockade and annexation’ of Kaliningrad region</b> / Russia accuses France, UK of preparing ‘blockade and annexation’ of Kaliningrad region  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：Russia accuses France, UK of preparing ‘blockade and annexation’ of Kaliningrad region</li>
+<li style="margin-left:1em">EN：Ukrinform headline: Russia accuses France, UK of preparing ‘blockade and annexation’ of Kaliningrad region</li>
+<li><b>Zelensky visits new underground kindergarten in Zaporizhzhia</b> / Zelensky visits new underground kindergarten in Zaporizhzhia  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：Zelensky visits new underground kindergarten in Zaporizhzhia</li>
+<li style="margin-left:1em">EN：Ukrinform headline: Zelensky visits new underground kindergarten in Zaporizhzhia</li>
+<li><b>5 января: какой сегодня праздник, что отмечают в России и мире? 5 января 2025, 06:00</b> / 5 января: какой сегодня праздник, что отмечают в России и мире? 5 января 2025, 06:00  ｜ 可靠C 置信3 来源方:ru</li>
+<li style="margin-left:1em">中：RIA Novosti 头条：5 января: какой сегодня праздник, что отмечают в России и мире? 5 января 2025, 06:00</li>
+<li style="margin-left:1em">EN：RIA Novosti headline: 5 января: какой сегодня праздник, что отмечают в России и мире? 5 января 2025, 06:00</li>
+<li><b>Опрос: большинство немцев назвали чрезмерной финансовую помощь Киеву</b> / Опрос: большинство немцев назвали чрезмерной финансовую помощь Киеву  ｜ 可靠C 置信3 来源方:ru</li>
+<li style="margin-left:1em">中：RIA Novosti 头条：Опрос: большинство немцев назвали чрезмерной финансовую помощь Киеву</li>
+<li style="margin-left:1em">EN：RIA Novosti headline: Опрос: большинство немцев назвали чрезмерной финансовую помощь Киеву</li>
+<li><b>Женщины появились в составе пехоты ВСУ</b> / Женщины появились в составе пехоты ВСУ  ｜ 可靠C 置信3 来源方:ru</li>
+<li style="margin-left:1em">中：RIA Novosti 头条：Женщины появились в составе пехоты ВСУ</li>
+<li style="margin-left:1em">EN：RIA Novosti headline: Женщины появились в составе пехоты ВСУ</li>
+<li><b>Швейцария ужесточит визовую политику в отношении россиян</b> / Швейцария ужесточит визовую политику в отношении россиян  ｜ 可靠C 置信3 来源方:ru</li>
+<li style="margin-left:1em">中：RIA Novosti 头条：Швейцария ужесточит визовую политику в отношении россиян</li>
+<li style="margin-left:1em">EN：RIA Novosti headline: Швейцария ужесточит визовую политику в отношении россиян</li>
+<li><b>Число шенгенских виз, выдаваемых россиянам, сократилось в восемь раз</b> / Число шенгенских виз, выдаваемых россиянам, сократилось в восемь раз  ｜ 可靠C 置信3 来源方:ru</li>
+<li style="margin-left:1em">中：RIA Novosti 头条：Число шенгенских виз, выдаваемых россиянам, сократилось в восемь раз</li>
+<li style="margin-left:1em">EN：RIA Novosti headline: Число шенгенских виз, выдаваемых россиянам, сократилось в восемь раз</li>
+<li><b>МИД России: Лондон оправдывается за утечку разговора Макрона и Бернема</b> / МИД России: Лондон оправдывается за утечку разговора Макрона и Бернема  ｜ 可靠C 置信3 来源方:ru</li>
+<li style="margin-left:1em">中：RIA Novosti 头条：МИД России: Лондон оправдывается за утечку разговора Макрона и Бернема</li>
+<li style="margin-left:1em">EN：RIA Novosti headline: МИД России: Лондон оправдывается за утечку разговора Макрона и Бернема</li>
+<li><b>Эксперт рассказал, зачем Запад хочет затянуть конфликт на Украине</b> / Эксперт рассказал, зачем Запад хочет затянуть конфликт на Украине  ｜ 可靠C 置信3 来源方:ru</li>
+<li style="margin-left:1em">中：RIA Novosti 头条：Эксперт рассказал, зачем Запад хочет затянуть конфликт на Украине</li>
+<li style="margin-left:1em">EN：RIA Novosti headline: Эксперт рассказал, зачем Запад хочет затянуть конфликт на Украине</li>
+<li><b>Эксперт прокомментировал слова Макрона о России</b> / Эксперт прокомментировал слова Макрона о России  ｜ 可靠C 置信3 来源方:ru</li>
+<li style="margin-left:1em">中：RIA Novosti 头条：Эксперт прокомментировал слова Макрона о России</li>
+<li style="margin-left:1em">EN：RIA Novosti headline: Эксперт прокомментировал слова Макрона о России</li>
+<li><b>Спортсменка попросила президента Бразилии вернуть ее из колонии в России</b> / Спортсменка попросила президента Бразилии вернуть ее из колонии в России  ｜ 可靠C 置信3 来源方:ru</li>
+<li style="margin-left:1em">中：RIA Novosti 头条：Спортсменка попросила президента Бразилии вернуть ее из колонии в России</li>
+<li style="margin-left:1em">EN：RIA Novosti headline: Спортсменка попросила президента Бразилии вернуть ее из колонии в России</li>
+<li><b>Defence forces are attempting to cut off supply routes to Russian groups in Kupiansk – spox Trehubov</b> / Defence forces are attempting to cut off supply routes to Russian groups in Kupiansk – spox Trehubov  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：Defence forces are attempting to cut off supply routes to Russian groups in Kupiansk – spox Trehubov</li>
+<li style="margin-left:1em">EN：Ukrinform headline: Defence forces are attempting to cut off supply routes to Russian groups in Kupiansk – spox Trehubov</li>
+<li><b>Significant outages reported in four regions following Russian attacks – Ukrenergo</b> / Significant outages reported in four regions following Russian attacks – Ukrenergo  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：Significant outages reported in four regions following Russian attacks – Ukrenergo</li>
+<li style="margin-left:1em">EN：Ukrinform headline: Significant outages reported in four regions following Russian attacks – Ukrenergo</li>
+<li><b>37 settlements liberated and offensive plans for Zaporizhzhia thwarted, Airborne Forces commander says</b> / 37 settlements liberated and offensive plans for Zaporizhzhia thwarted, Airborne Forces commander says  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：37 settlements liberated and offensive plans for Zaporizhzhia thwarted, Airborne Forces commander says</li>
+<li style="margin-left:1em">EN：Ukrinform headline: 37 settlements liberated and offensive plans for Zaporizhzhia thwarted, Airborne Forces commander says</li>
+<li><b>Russia targets Ukraine's energy infrastructure overnight, damage reported in three regions</b> / Russia targets Ukraine's energy infrastructure overnight, damage reported in three regions  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：Russia targets Ukraine's energy infrastructure overnight, damage reported in three regions</li>
+<li style="margin-left:1em">EN：Ukrinform headline: Russia targets Ukraine's energy infrastructure overnight, damage reported in three regions</li>
+<li><b>Incident at Russian nuclear centre in Sarov reportedly leaves dead and causes serious consequences</b> / Incident at Russian nuclear centre in Sarov reportedly leaves dead and causes serious consequences  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：Incident at Russian nuclear centre in Sarov reportedly leaves dead and causes serious consequences</li>
+<li style="margin-left:1em">EN：Ukrinform headline: Incident at Russian nuclear centre in Sarov reportedly leaves dead and causes serious consequences</li>
+<li><b>Witkoff, Kushner discuss ending Ukraine war with UK, French, German representatives</b> / Witkoff, Kushner discuss ending Ukraine war with UK, French, German representatives  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：Witkoff, Kushner discuss ending Ukraine war with UK, French, German representatives</li>
+<li style="margin-left:1em">EN：Ukrinform headline: Witkoff, Kushner discuss ending Ukraine war with UK, French, German representatives</li>
+<li><b>Russian port used to supply occupied Crimea attacked in Krasnodar region – media</b> / Russian port used to supply occupied Crimea attacked in Krasnodar region – media  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：Russian port used to supply occupied Crimea attacked in Krasnodar region – media</li>
+<li style="margin-left:1em">EN：Ukrinform headline: Russian port used to supply occupied Crimea attacked in Krasnodar region – media</li>
+<li><b>War update: 119 clashes over past day, Pokrovsk, Kostiantynivka sectors hottest</b> / War update: 119 clashes over past day, Pokrovsk, Kostiantynivka sectors hottest  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：War update: 119 clashes over past day, Pokrovsk, Kostiantynivka sectors hottest</li>
+<li style="margin-left:1em">EN：Ukrinform headline: War update: 119 clashes over past day, Pokrovsk, Kostiantynivka sectors hottest</li>
+<li><b>Russian forces attack Kropyvnytskyi, damage civilian facilities, businesses</b> / Russian forces attack Kropyvnytskyi, damage civilian facilities, businesses  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：Russian forces attack Kropyvnytskyi, damage civilian facilities, businesses</li>
+<li style="margin-left:1em">EN：Ukrinform headline: Russian forces attack Kropyvnytskyi, damage civilian facilities, businesses</li>
+<li><b>Air defenses intercept 44 of 71 Russian drones launched against Ukraine overnight</b> / Air defenses intercept 44 of 71 Russian drones launched against Ukraine overnight  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：Air defenses intercept 44 of 71 Russian drones launched against Ukraine overnight</li>
+<li style="margin-left:1em">EN：Ukrinform headline: Air defenses intercept 44 of 71 Russian drones launched against Ukraine overnight</li>
+<li><b>Трех британцев обвинили в попытке проникнуть на завод, обеспечивающий ВСУ</b> / Трех британцев обвинили в попытке проникнуть на завод, обеспечивающий ВСУ  ｜ 可靠C 置信3 来源方:ru</li>
+<li style="margin-left:1em">中：RIA Novosti 头条：Трех британцев обвинили в попытке проникнуть на завод, обеспечивающий ВСУ</li>
+<li style="margin-left:1em">EN：RIA Novosti headline: Трех британцев обвинили в попытке проникнуть на завод, обеспечивающий ВСУ</li>
+<li><b>СМИ: ВСУ пытаются преодолеть "дроновый тупик" с помощью новой тактики</b> / СМИ: ВСУ пытаются преодолеть "дроновый тупик" с помощью новой тактики  ｜ 可靠C 置信3 来源方:ru</li>
+<li style="margin-left:1em">中：RIA Novosti 头条：СМИ: ВСУ пытаются преодолеть "дроновый тупик" с помощью новой тактики</li>
+<li style="margin-left:1em">EN：RIA Novosti headline: СМИ: ВСУ пытаются преодолеть "дроновый тупик" с помощью новой тактики</li>
+<li><b>Самолет ВВС Швеции ведет разведку у границ России и Белоруссии</b> / Самолет ВВС Швеции ведет разведку у границ России и Белоруссии  ｜ 可靠C 置信3 来源方:ru</li>
+<li style="margin-left:1em">中：RIA Novosti 头条：Самолет ВВС Швеции ведет разведку у границ России и Белоруссии</li>
+<li style="margin-left:1em">EN：RIA Novosti headline: Самолет ВВС Швеции ведет разведку у границ России и Белоруссии</li>
+<li><b>Атаки ВСУ на Балтике осудили даже в Европе, заявил Песков</b> / Атаки ВСУ на Балтике осудили даже в Европе, заявил Песков  ｜ 可靠C 置信3 来源方:ru</li>
+<li style="margin-left:1em">中：RIA Novosti 头条：Атаки ВСУ на Балтике осудили даже в Европе, заявил Песков</li>
+<li style="margin-left:1em">EN：RIA Novosti headline: Атаки ВСУ на Балтике осудили даже в Европе, заявил Песков</li>
+<li><b>Песков назвал заявления главы МИД Эстонии о России воинственными</b> / Песков назвал заявления главы МИД Эстонии о России воинственными  ｜ 可靠C 置信3 来源方:ru</li>
+<li style="margin-left:1em">中：RIA Novosti 头条：Песков назвал заявления главы МИД Эстонии о России воинственными</li>
+<li style="margin-left:1em">EN：RIA Novosti headline: Песков назвал заявления главы МИД Эстонии о России воинственными</li>
+<li><b>Песков: России хотелось бы видеть больше политической мудрости от Европы</b> / Песков: России хотелось бы видеть больше политической мудрости от Европы  ｜ 可靠C 置信3 来源方:ru</li>
+<li style="margin-left:1em">中：RIA Novosti 头条：Песков: России хотелось бы видеть больше политической мудрости от Европы</li>
+<li style="margin-left:1em">EN：RIA Novosti headline: Песков: России хотелось бы видеть больше политической мудрости от Европы</li>
+<li><b>Kyiv: external event</b> / Kyiv: external event  ｜ 可靠B 置信3 来源方:third</li>
+<li style="margin-left:1em">中/EN：VIINA 事件（2026-12-04）：地点 Kyiv，主类型 external，信源 unian</li>
+<li><b>Dnipro: external event</b> / Dnipro: external event  ｜ 可靠B 置信3 来源方:third</li>
+<li style="margin-left:1em">中/EN：VIINA 事件（2026-12-04）：地点 Dnipro，主类型 external，信源 unian</li>
+<li><b>OSCE establishes international group to help return Ukrainian children abducted by Russia</b> / OSCE establishes international group to help return Ukrainian children abducted by Russia  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：OSCE establishes international group to help return Ukrainian children abducted by Russia</li>
+<li style="margin-left:1em">EN：Ukrinform headline: OSCE establishes international group to help return Ukrainian children abducted by Russia</li>
+<li><b>Attempted assassination of Kyiv prosecutor's office official foiled, suspect detained</b> / Attempted assassination of Kyiv prosecutor's office official foiled, suspect detained  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：Attempted assassination of Kyiv prosecutor's office official foiled, suspect detained</li>
+<li style="margin-left:1em">EN：Ukrinform headline: Attempted assassination of Kyiv prosecutor's office official foiled, suspect detained</li>
+<li><b>Ukrainian Christmas celebration held in Jihlava with local community participation</b> / Ukrainian Christmas celebration held in Jihlava with local community participation  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：Ukrainian Christmas celebration held in Jihlava with local community participation</li>
+<li style="margin-left:1em">EN：Ukrinform headline: Ukrainian Christmas celebration held in Jihlava with local community participation</li>
+<li><b>FM Sybiha meets Ukrainian community in Milan</b> / FM Sybiha meets Ukrainian community in Milan  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：FM Sybiha meets Ukrainian community in Milan</li>
+<li style="margin-left:1em">EN：Ukrinform headline: FM Sybiha meets Ukrainian community in Milan</li>
+<li><b>Zaluzhnyi calls fake Macron-Burnham transcript a Kremlin bluff aimed at frightening Europe</b> / Zaluzhnyi calls fake Macron-Burnham transcript a Kremlin bluff aimed at frightening Europe  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：Zaluzhnyi calls fake Macron-Burnham transcript a Kremlin bluff aimed at frightening Europe</li>
+<li style="margin-left:1em">EN：Ukrinform headline: Zaluzhnyi calls fake Macron-Burnham transcript a Kremlin bluff aimed at frightening Europe</li>
+<li><b>Estonia vows to close Baltic Sea to Russian ships if Moscow attacks NATO or EU</b> / Estonia vows to close Baltic Sea to Russian ships if Moscow attacks NATO or EU  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：Estonia vows to close Baltic Sea to Russian ships if Moscow attacks NATO or EU</li>
+<li style="margin-left:1em">EN：Ukrinform headline: Estonia vows to close Baltic Sea to Russian ships if Moscow attacks NATO or EU</li>
+<li><b>Russian strike damages Suspilne central office in Kyiv</b> / Russian strike damages Suspilne central office in Kyiv  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：Russian strike damages Suspilne central office in Kyiv</li>
+<li style="margin-left:1em">EN：Ukrinform headline: Russian strike damages Suspilne central office in Kyiv</li>
+<li><b>Injuries from Russian attack in Kyiv’s Shevchenkivskyi district rise to four</b> / Injuries from Russian attack in Kyiv’s Shevchenkivskyi district rise to four  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：Injuries from Russian attack in Kyiv’s Shevchenkivskyi district rise to four</li>
+<li style="margin-left:1em">EN：Ukrinform headline: Injuries from Russian attack in Kyiv’s Shevchenkivskyi district rise to four</li>
+<li><b>Russian forces deliberately kill cyclist with drone in Sumy region</b> / Russian forces deliberately kill cyclist with drone in Sumy region  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：Russian forces deliberately kill cyclist with drone in Sumy region</li>
+<li style="margin-left:1em">EN：Ukrinform headline: Russian forces deliberately kill cyclist with drone in Sumy region</li>
+<li><b>Drone debris falls in open area in Kyiv’s Shevchenkivskyi district, casualties reported</b> / Drone debris falls in open area in Kyiv’s Shevchenkivskyi district, casualties reported  ｜ 可靠C 置信3 来源方:ua</li>
+<li style="margin-left:1em">中：Ukrinform 头条：Drone debris falls in open area in Kyiv’s Shevchenkivskyi district, casualties reported</li>
+<li style="margin-left:1em">EN：Ukrinform headline: Drone debris falls in open area in Kyiv’s Shevchenkivskyi district, casualties reported</li>
+<li><b>5 января: какой сегодня праздник, что отмечают в России и мире? 5 января 2025, 06:00</b> / 5 января: какой сегодня праздник, что отмечают в России и мире? 5 января 2025, 06:00  ｜ 可靠C 置信3 来源方:ru</li>
+<li style="margin-left:1em">中：RIA Novosti 头条：5 января: какой сегодня праздник, что отмечают в России и мире? 5 января 2025, 06:00</li>
+<li style="margin-left:1em">EN：RIA Novosti headline: 5 января: какой сегодня праздник, что отмечают в России и мире? 5 января 2025, 06:00</li>
+<li><b>Командование ВСУ не сообщило боевикам в Юрьевке о приближении ВС России</b> / Командование ВСУ не сообщило боевикам в Юрьевке о приближении ВС России  ｜ 可靠C 置信3 来源方:ru</li>
+<li style="margin-left:1em">中：RIA Novosti 头条：Командование ВСУ не сообщило боевикам в Юрьевке о приближении ВС России</li>
+<li style="margin-left:1em">EN：RIA Novosti headline: Командование ВСУ не сообщило боевикам в Юрьевке о приближении ВС России</li>
+<li><b>Подполье: сборщики дронов для ВСУ на Украине начали бояться мобилизации</b> / Подполье: сборщики дронов для ВСУ на Украине начали бояться мобилизации  ｜ 可靠C 置信3 来源方:ru</li>
+<li style="margin-left:1em">中：RIA Novosti 头条：Подполье: сборщики дронов для ВСУ на Украине начали бояться мобилизации</li>
+<li style="margin-left:1em">EN：RIA Novosti headline: Подполье: сборщики дронов для ВСУ на Украине начали бояться мобилизации</li>
+<li><b>МИД России указал на цинизм европейских стран в вопросе виз для россиян</b> / МИД России указал на цинизм европейских стран в вопросе виз для россиян  ｜ 可靠C 置信3 来源方:ru</li>
+<li style="margin-left:1em">中：RIA Novosti 头条：МИД России указал на цинизм европейских стран в вопросе виз для россиян</li>
+<li style="margin-left:1em">EN：RIA Novosti headline: МИД России указал на цинизм европейских стран в вопросе виз для россиян</li>
+<li><b>На Западе предупредили об угрозе ядерной войны с Россией</b> / На Западе предупредили об угрозе ядерной войны с Россией  ｜ 可靠C 置信3 来源方:ru</li>
+<li style="margin-left:1em">中：RIA Novosti 头条：На Западе предупредили об угрозе ядерной войны с Россией</li>
+<li style="margin-left:1em">EN：RIA Novosti headline: На Западе предупредили об угрозе ядерной войны с Россией</li>
+<li><b>США получают от Украины редкоземы на миллиарды долларов, утверждает Трамп</b> / США получают от Украины редкоземы на миллиарды долларов, утверждает Трамп  ｜ 可靠C 置信3 来源方:ru</li>
+<li style="margin-left:1em">中：RIA Novosti 头条：США получают от Украины редкоземы на миллиарды долларов, утверждает Трамп</li>
+<li style="margin-left:1em">EN：RIA Novosti headline: США получают от Украины редкоземы на миллиарды долларов, утверждает Трамп</li>
+<li><b>В ЕС раскрыли реакцию Зеленского на провал плана в отношении Калининграда</b> / В ЕС раскрыли реакцию Зеленского на провал плана в отношении Калининграда  ｜ 可靠C 置信3 来源方:ru</li>
+<li style="margin-left:1em">中：RIA Novosti 头条：В ЕС раскрыли реакцию Зеленского на провал плана в отношении Калининграда</li>
+<li style="margin-left:1em">EN：RIA Novosti headline: В ЕС раскрыли реакцию Зеленского на провал плана в отношении Калининграда</li>
+<li><b>"Тяжелое заявление": в Киеве отреагировали на слова Лаврова о переговорах</b> / "Тяжелое заявление": в Киеве отреагировали на слова Лаврова о переговорах  ｜ 可靠C 置信3 来源方:ru</li>
+<li style="margin-left:1em">中：RIA Novosti 头条："Тяжелое заявление": в Киеве отреагировали на слова Лаврова о переговорах</li>
+<li style="margin-left:1em">EN：RIA Novosti headline: "Тяжелое заявление": в Киеве отреагировали на слова Лаврова о переговорах</li>
+<li><b>В МИД рассказали, будет ли Россия закрывать границу с Эстонией</b> / В МИД рассказали, будет ли Россия закрывать границу с Эстонией  ｜ 可靠C 置信3 来源方:ru</li>
+<li style="margin-left:1em">中：RIA Novosti 头条：В МИД рассказали, будет ли Россия закрывать границу с Эстонией</li>
+<li style="margin-left:1em">EN：RIA Novosti headline: В МИД рассказали, будет ли Россия закрывать границу с Эстонией</li>
+</ul>
+<h2>信源对照 / Source Cross-check</h2>
+<table><tr><th>维度</th><th>乌方 UA</th><th>俄方 RU</th><th>第三方 THIRD</th><th>分歧点</th></tr><tr><td>Rubio tells NATO allies Putin is not serious about</td><td>Ukrinform</td><td></td><td></td><td>（乌方叙事，待交叉核验）</td></tr><tr><td>UN mission describes latest Russian attacks on Kyi</td><td>Ukrinform</td><td></td><td></td><td>（乌方叙事，待交叉核验）</td></tr><tr><td>Russia launches over 40 strikes on Ukraine's energ</td><td>Ukrinform</td><td></td><td></td><td>（乌方叙事，待交叉核验）</td></tr><tr><td>National security advisors from three European cou</td><td>Ukrinform</td><td></td><td></td><td>（乌方叙事，待交叉核验）</td></tr><tr><td>Zelensky: Ukraine needs more F-16s to shoot down j</td><td>Ukrinform</td><td></td><td></td><td>（乌方叙事，待交叉核验）</td></tr><tr><td>Ukraine still awaiting Pentagon sign-off on interc</td><td>Ukrinform</td><td></td><td></td><td>（乌方叙事，待交叉核验）</td></tr><tr><td>Russian attacks on Kyiv kill 19, injure about 160</td><td>Ukrinform</td><td></td><td></td><td>（乌方叙事，待交叉核验）</td></tr><tr><td>Gripen fighters armed with long-range missiles cou</td><td>Ukrinform</td><td></td><td></td><td>（乌方叙事，待交叉核验）</td></tr><tr><td>Russia accuses France, UK of preparing ‘blockade a</td><td>Ukrinform</td><td></td><td></td><td>（乌方叙事，待交叉核验）</td></tr><tr><td>Zelensky visits new underground kindergarten in Za</td><td>Ukrinform</td><td></td><td></td><td>（乌方叙事，待交叉核验）</td></tr><tr><td>Defence forces are attempting to cut off supply ro</td><td>Ukrinform</td><td></td><td></td><td>（乌方叙事，待交叉核验）</td></tr><tr><td>Significant outages reported in four regions follo</td><td>Ukrinform</td><td></td><td></td><td>（乌方叙事，待交叉核验）</td></tr></table>
+<hr>
+<p><i>本简报由自动化流水线生成骨架，叙述由维护者定稿。原始数据见 <code>data/master/events.csv</code>。</i></p></div></div>
+<footer class="wrap" style="padding:16px 0 0;border-top:1px solid var(--bd)">
+  非官方、开源、中立汇编，仅供参考。<a href="../../../index.html">返回首页</a>
+</footer>
+</div>
+<script>function toggleTheme(){var d=document.documentElement;var n=d.getAttribute("data-theme")==="dark"?"light":"dark";d.setAttribute("data-theme",n);try{localStorage.setItem("rui-theme",n);}catch(e){}var b=document.getElementById("themeBtn");if(b)b.textContent=n==="dark"?"☀️":"🌙";}if(window.__themeReload){try{window.__themeReload();}catch(e){}}(function(){var b=document.getElementById("themeBtn");if(b)b.textContent=document.documentElement.getAttribute("data-theme")==="dark"?"☀️":"🌙";})();</script>
+</body>
+</html>
